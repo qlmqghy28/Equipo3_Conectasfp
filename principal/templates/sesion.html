@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INICIO DE SESIÓN</title>
+
+    <link rel="stylesheet" href="{% static 'estilos.css' %}">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <h1>CONECTADOS SF</h1>
+
+        <nav class="menu">
+            <a href="/">Inicio</a>
+            <a href="/vacantes/">Vacantes</a>
+            <a href="/buscar/">Buscar vacantes</a>
+        </nav>
+    </header>
+
+    <h2>INICIA SESIÓN</h2>
+
+    <form action="{% url 'sesion' %}" method="POST">
+        {% csrf_token %}
+
+        <label>Correo electrónico:</label>
+        <input type="email" name="correo"
+        placeholder="Escribe tu correo..." required>
+
+        <br><br>
+
+        <label>Contraseña:</label>
+        <input type="password" name="contrasena"
+        placeholder="Escribe tu contraseña..." required>
+
+        <br><br>
+
+        <button type="submit">Iniciar sesión</button>
+
+    </form>
+
+    {% if mensaje %}
+        <p>{{ mensaje }}</p>
+    {% endif %}
+
+    <footer>
+        <p>Conectados SF · Portal de empleo</p>
+    </footer>
+
+</body>
+</html>

@@ -20,5 +20,11 @@ from principal import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.inicio)
-]
+    path('', views.inicio, name='inicio'),
+    path('sesion/', views.sesion, name='sesion'),
+    path('vacantes/', views.consultar, name='vacantes'),
+    path('buscar/', views.buscar, name='buscar'),
+    path('postular/', views.postular, name='postular'),
+    path('publicar/', views.publicar, name='publicar'),
+    path('postulaciones/', views.postulaciones, name='postulaciones'),
+      ]
