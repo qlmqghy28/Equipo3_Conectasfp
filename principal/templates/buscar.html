@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar vacantes | Conectados SF</title>
+    <link rel="stylesheet" href="{% static 'estilos.css' %}">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <a href="/" class="logo">CONECTADOS<span>SF</span></a>
+        <p>Encuentra una oportunidad para ti</p>
+    </header>
+
+    <nav class="menu">
+        <a href="/">Inicio</a>
+        <a href="/sesion/">Iniciar sesión</a>
+        <a href="/vacantes/">Vacantes</a>
+        <a href="/buscar/">Buscar vacantes</a>
+    </nav>
+
+    <main>
+
+        <section class="seccion">
+
+            <div class="titulo-seccion">
+                <span class="etiqueta">ENCUENTRA TU EMPLEO</span>
+                <h2>Buscar vacantes</h2>
+                <p>Escribe el puesto que te interesa y consulta las oportunidades disponibles.</p>
+            </div>
+
+            <div class="busqueda">
+                <form action="/buscar/" method="GET">
+                    <label>¿Qué empleo estás buscando?</label>
+                    <input type="text" name="puesto" placeholder="Ejemplo: Auxiliar de oficina">
+
+                    <label>Horario</label>
+                    <select name="horario">
+                        <option value="">Todos los horarios</option>
+                        <option value="Medio tiempo">Medio tiempo</option>
+                        <option value="Tiempo completo">Tiempo completo</option>
+                    </select>
+
+                    <button type="submit">Buscar vacantes</button>
+                </form>
+            </div>
+
+            <div class="titulo-seccion">
+                <h2>Oportunidades de trabajo</h2>
+                <p>Consulta las vacantes disponibles.</p>
+            </div>
+
+            <div class="tarjetas">
+
+                <article class="tarjeta">
+                    <h3>Auxiliar de oficina</h3>
+                    <p>Horario: Medio tiempo</p>
+                    <p>Empresa: Empresa local</p>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Repartidor</h3>
+                    <p>Horario: Tiempo completo</p>
+                    <p>Empresa: Negocio local</p>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Ayudante general</h3>
+                    <p>Horario: Medio tiempo</p>
+                    <p>Empresa: Comercio local</p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Conectados SF · Portal de empleo 2026</p>
+    </footer>
+
+</body>
+</html>
