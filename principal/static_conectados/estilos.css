@@ -286,3 +286,45 @@ footer p {
         padding: 25px;
     }
 }
+
+/* ESTILOS DE BUSQUEDA DE VACANTES */
+
+.busqueda {
+    background: var(--blanco);
+    padding: 30px;
+    margin: 30px auto;
+    max-width: 600px;
+    border: 1px solid #e7e9f5;
+}
+
+.busqueda form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.busqueda label {
+    color: var(--texto);
+    font-weight: bold;
+}
+
+.busqueda input,
+.busqueda select {
+    padding: 12px;
+    border: 1px solid #cfd3e2;
+    font-size: 15px;
+    width: 100%;
+}
+
+.busqueda button {
+    background: var(--morado);
+    color: var(--blanco);
+    padding: 12px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.busqueda button:hover {
+    background: var(--azul);
+}
