@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicar vacante / Conectados SF</title>
+    <link rel="stylesheet" href="{% static 'estilos.css' %}">
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <h1>REGISTRA LOS DATOS DE LA VACANTE</h1>
+
+        <!-- MENÚ DE NAVEGACIÓN -->
+        <nav class="menu">
+            <a href="/">INICIO</a>
+            <a href="/vacantes/">VACANTES</a>
+            <a href="/buscar/">BUSCAR VACANTES</a>
+            <a href="/publicar/">PUBLICAR VACANTE</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="seccion">
+
+            <div class="titulo-seccion">
+                <h2>Publicar una vacante</h2>
+                <p>Completa los siguientes datos para ofrecer un empleo.</p>
+            </div>
+
+            <div class="busqueda">
+
+                <form action="{% url 'publicar' %}" method="POST">
+                    {% csrf_token %}
+
+                    <label>Nombre del puesto:</label>
+                    <input type="text" name="puesto" placeholder="Escribe el nombre del puesto..." required>
+
+                    <label>Horario:</label>
+                    <select name="horario" required>
+                        <option value="">Selecciona un horario</option>
+                        <option value="Medio tiempo">Medio tiempo</option>
+                        <option value="Tiempo completo">Tiempo completo</option>
+                        <option value="Fines de semana">Fines de semana</option>
+                    </select>
+
+                    <label>Sueldo:</label>
+                    <input type="text" name="sueldo" placeholder="Escribe el sueldo..." required>
+
+                    <label>Requisitos:</label>
+                    <textarea name="requisitos" placeholder="Escribe los requisitos para el puesto..." required></textarea>
+
+                    <button type="submit">Publicar vacante</button>
+
+                </form>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Conectados SF · Portal de empleo 2026</p>
+    </footer>
+
+</body>
+</html>

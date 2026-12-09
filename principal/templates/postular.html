@@ -4,75 +4,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Postularme | Conectados SF</title>
+    <title>Postular vacante | Conectados SF</title>
     <link rel="stylesheet" href="{% static 'estilos.css' %}">
 </head>
-
 <body>
 
     <header class="encabezado">
-        <a href="/" class="logo">CONECTADOS<span>SF</span></a>
-        <p>Formulario de postulación</p>
+        <h1>REGISTRA TUS DATOS</h1>
     </header>
 
     <nav class="menu">
-        <a href="/">Inicio</a>
-        <a href="/sesion/">Iniciar sesión</a>
-        <a href="/vacantes/">Vacantes</a>
-        <a href="/buscar/">Buscar vacantes</a>
+        <a href="/">INICIO</a>
+        <a href="/vacantes/">VACANTES</a>
+        <a href="/buscar/">BUSCAR VACANTES</a>
+        <a href="/publicar/">PUBLICAR VACANTE</a>
     </nav>
 
     <main>
-
         <section class="seccion">
 
             <div class="titulo-seccion">
-                <span class="etiqueta">SOLICITUD DE EMPLEO</span>
                 <h2>Postularme a una vacante</h2>
                 <p>Completa tus datos para solicitar un empleo.</p>
             </div>
 
-            {% if mensaje %}
-                <div class="mensaje-exito">
-                    <h3>¡Postulación enviada!</h3>
-                    <p>{{ mensaje }}</p>
-                </div>
-            {% endif %}
+            <div class="busqueda">
 
-            <form action="/postular/" method="POST" class="formulario">
+                <form action="/postular/" method="POST">
+                    {% csrf_token %}
 
-                {% csrf_token %}
+                    <label>Nombre completo:</label>
+                    <input type="text" name="nombre" placeholder="Escribe tu nombre completo..." required>
 
-                <label for="nombre">Nombre completo:</label>
-                <input type="text" id="nombre" name="nombre"
-                placeholder="Escribe tu nombre completo" required>
+                    <label>Correo electrónico:</label>
+                    <input type="email" name="correo" placeholder="Escribe tu correo electrónico..." required>
 
-                <label for="correo">Correo electrónico:</label>
-                <input type="email" id="correo" name="correo"
-                placeholder="ejemplo@correo.com" required>
+                    <label>Teléfono:</label>
+                    <input type="tel" name="telefono" placeholder="Escribe tu número de teléfono..." required>
 
-                <label for="telefono">Teléfono:</label>
-                <input type="tel" id="telefono" name="telefono"
-                placeholder="Escribe tu número de teléfono" required>
+                    <label>Vacante a la que deseas postularte:</label>
+                    <select name="vacante" required>
+                        <option value="">Selecciona una vacante</option>
 
-                <label for="vacante">Vacante a la que deseas postularte:</label>
-                <select id="vacante" name="vacante" required>
-                    <option value="">Selecciona una vacante</option>
-                    {% for vacante in vacantes %}
-                        <option value="{{ vacante.puesto }}">
-                            {{ vacante.puesto }}
-                        </option>
-                    {% endfor %}
-                </select>
+                        {% for vacante in vacantes %}
+                            <option value="{{ vacante.puesto }}">{{ vacante.puesto }}</option>
+                        {% endfor %}
 
-                <button type="submit" class="boton-principal">
-                    Enviar postulación
-                </button>
+                    </select>
 
-            </form>
+                    <button type="submit">Enviar postulación</button>
 
+                </form>
+
+            </div>
         </section>
-
     </main>
 
     <footer>
