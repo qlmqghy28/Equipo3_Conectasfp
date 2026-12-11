@@ -4,75 +4,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Postularme | Conectados SF</title>
+    <title>Postulaciones | Conectados SF</title>
     <link rel="stylesheet" href="{% static 'estilos.css' %}">
 </head>
-
 <body>
 
     <header class="encabezado">
-        <a href="/" class="logo">CONECTADOS<span>SF</span></a>
-        <p>Formulario de postulación</p>
+        <h1>REGISTRA TUS DATOS</h1>
+
+        <nav class="menu">
+            <a href="/">Inicio</a>
+            <a href="/sesion/">Iniciar sesión</a>
+            <a href="/vacantes/">Vacantes</a>
+            <a href="/buscar/">Buscar vacantes</a>
+            <a href="/publicar/">Publicar vacante</a>
+            <a href="/postulaciones/">Postulaciones</a>
+        </nav>
     </header>
 
-    <nav class="menu">
-        <a href="/">Inicio</a>
-        <a href="/sesion/">Iniciar sesión</a>
-        <a href="/vacantes/">Vacantes</a>
-        <a href="/buscar/">Buscar vacantes</a>
-    </nav>
-
     <main>
-
         <section class="seccion">
 
             <div class="titulo-seccion">
-                <span class="etiqueta">SOLICITUD DE EMPLEO</span>
                 <h2>Postularme a una vacante</h2>
                 <p>Completa tus datos para solicitar un empleo.</p>
             </div>
 
-            {% if mensaje %}
-                <div class="mensaje-exito">
-                    <h3>¡Postulación enviada!</h3>
+            <div class="busqueda">
+
+                <form action="{% url 'postular' %}" method="POST">
+                    {% csrf_token %}
+
+                    <label>Nombre completo:</label>
+                    <input type="text" name="nombre"
+                    placeholder="Escribe tu nombre completo..." required>
+
+                    <label>Correo electrónico:</label>
+                    <input type="email" name="correo"
+                    placeholder="Escribe tu correo electrónico..." required>
+
+                    <label>Teléfono:</label>
+                    <input type="tel" name="telefono"
+                    placeholder="Escribe tu número de teléfono..." required>
+
+                    <label>Vacante a la que deseas postularte:</label>
+                    <select name="vacante" required>
+                        <option value="">Selecciona una vacante</option>
+                        <option value="Auxiliar de oficina">Auxiliar de oficina</option>
+                        <option value="Repartidor">Repartidor</option>
+                        <option value="Ayudante general">Ayudante general</option>
+                    </select>
+
+                    <button type="submit">Enviar postulación</button>
+
+                </form>
+
+                {% if mensaje %}
                     <p>{{ mensaje }}</p>
-                </div>
-            {% endif %}
+                {% endif %}
 
-            <form action="/postular/" method="POST" class="formulario">
-
-                {% csrf_token %}
-
-                <label for="nombre">Nombre completo:</label>
-                <input type="text" id="nombre" name="nombre"
-                placeholder="Escribe tu nombre completo" required>
-
-                <label for="correo">Correo electrónico:</label>
-                <input type="email" id="correo" name="correo"
-                placeholder="ejemplo@correo.com" required>
-
-                <label for="telefono">Teléfono:</label>
-                <input type="tel" id="telefono" name="telefono"
-                placeholder="Escribe tu número de teléfono" required>
-
-                <label for="vacante">Vacante a la que deseas postularte:</label>
-                <select id="vacante" name="vacante" required>
-                    <option value="">Selecciona una vacante</option>
-                    {% for vacante in vacantes %}
-                        <option value="{{ vacante.puesto }}">
-                            {{ vacante.puesto }}
-                        </option>
-                    {% endfor %}
-                </select>
-
-                <button type="submit" class="boton-principal">
-                    Enviar postulación
-                </button>
-
-            </form>
-
+            </div>
         </section>
-
     </main>
 
     <footer>

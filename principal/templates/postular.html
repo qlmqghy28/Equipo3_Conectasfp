@@ -11,14 +11,16 @@
 
     <header class="encabezado">
         <h1>REGISTRA TUS DATOS</h1>
-    </header>
 
-    <nav class="menu">
-        <a href="/">INICIO</a>
-        <a href="/vacantes/">VACANTES</a>
-        <a href="/buscar/">BUSCAR VACANTES</a>
-        <a href="/publicar/">PUBLICAR VACANTE</a>
-    </nav>
+        <nav class="menu">
+            <a href="/">Inicio</a>
+            <a href="/sesion/">Iniciar sesión</a>
+            <a href="/vacantes/">Vacantes</a>
+            <a href="/buscar/">Buscar vacantes</a>
+            <a href="/publicar/">Publicar vacante</a>
+            <a href="/postulaciones/">Postulaciones</a>
+        </nav>
+    </header>
 
     <main>
         <section class="seccion">
@@ -30,31 +32,36 @@
 
             <div class="busqueda">
 
-                <form action="/postular/" method="POST">
+                <form action="{% url 'postular' %}" method="POST">
                     {% csrf_token %}
 
                     <label>Nombre completo:</label>
-                    <input type="text" name="nombre" placeholder="Escribe tu nombre completo..." required>
+                    <input type="text" name="nombre"
+                    placeholder="Escribe tu nombre completo..." required>
 
                     <label>Correo electrónico:</label>
-                    <input type="email" name="correo" placeholder="Escribe tu correo electrónico..." required>
+                    <input type="email" name="correo"
+                    placeholder="Escribe tu correo electrónico..." required>
 
                     <label>Teléfono:</label>
-                    <input type="tel" name="telefono" placeholder="Escribe tu número de teléfono..." required>
+                    <input type="tel" name="telefono"
+                    placeholder="Escribe tu número de teléfono..." required>
 
                     <label>Vacante a la que deseas postularte:</label>
                     <select name="vacante" required>
                         <option value="">Selecciona una vacante</option>
-
-                        {% for vacante in vacantes %}
-                            <option value="{{ vacante.puesto }}">{{ vacante.puesto }}</option>
-                        {% endfor %}
-
+                        <option value="Auxiliar de oficina">Auxiliar de oficina</option>
+                        <option value="Repartidor">Repartidor</option>
+                        <option value="Ayudante general">Ayudante general</option>
                     </select>
 
                     <button type="submit">Enviar postulación</button>
 
                 </form>
+
+                {% if mensaje %}
+                    <p>{{ mensaje }}</p>
+                {% endif %}
 
             </div>
         </section>
